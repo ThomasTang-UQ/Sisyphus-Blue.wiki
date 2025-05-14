@@ -25,5 +25,3 @@
 - [Milestone Submission](Milestone-Submission)
 - [Final Demo](Final-Project-Demo)
 
----
-> Maintained by the Sisyphus-Blue Team | CSSE4011
