@@ -15,7 +15,7 @@ This page outlines the team members involved in the Sisyphus-Blue project, their
 
 ---
 
-## 👩‍💻 Member 2: [Full Name Here]
+## 🧑‍💻 Member 2: [Full Name Here]
 
 **Role:** ‘to be filled’
 
