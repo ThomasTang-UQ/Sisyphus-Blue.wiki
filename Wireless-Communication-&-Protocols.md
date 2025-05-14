@@ -6,44 +6,54 @@ This page outlines the wireless architecture, communication protocols, and messa
 
 ## 🌐 Network Architecture Overview
 
-Sisyphus-Blue uses a **star topology** wireless network, consisting of multiple embedded **sensor nodes** communicating with a **base node**. Communication is achieved using a combination of:
+Sisyphus-Blue uses a **multi-node wireless network** in a star topology:
 
-- **Bluetooth Low Energy (BLE)**: For local peer-to-peer wireless communication
-- **MQTT over Wi-Fi**: For higher-level communication to the web dashboard or cloud services
+- **Accelerometer Node** detects motion events and transmits structured BLE advertisement packets.
+- **Camera Node** captures and transmits visual confirmation data using Wi-Fi or BLE to the base node.
+- The **Base Node** fuses the two data streams, determines if a fall occurred, and publishes alerts to an MQTT broker.
 
-Each sensor node collects data and broadcasts BLE advertisements. The base node acts as a BLE observer and MQTT publisher.
+This setup allows **low-power motion sensing** and **event-driven vision processing**, while maintaining reliable real-time detection and alert capabilities.
+
 
 ---
 
 ## 📶 Communication Protocols Used
 
-| Layer        | Protocol   | Purpose                              |
-|--------------|------------|--------------------------------------|
-| Physical     | BLE        | Short-range sensor → base node comm  |
-| Transport    | MQTT       | Event delivery to dashboard          |
-| Application  | JSON       | Message encoding format              |
+| Layer        | Protocol   | Source → Target          | Purpose                                  |
+|--------------|------------|--------------------------|------------------------------------------|
+| Physical     | BLE        | Accel Node → Base Node   | Motion event data via BLE advertisements |
+| Transport    | Wi-Fi/BLE  | Camera Node → Base Node  | Visual fall confirmation or status       |
+| Application  | MQTT       | Base Node → Dashboard    | Publish alerts and system logs           |
+| Format       | JSON       | All                      | Encoded messages                         |
 
 ---
 
-## 📤 BLE Advertisement Packet Format (Sensor Node ➜ Base Node)
+## 📤 BLE Advertisement Packet Format (Accelerometer Node)
 
-Sensor nodes send BLE advertisements using manufacturer-specific data fields containing fall status and node ID.
+### BLE Payload Format:
 
-| Byte(s)   | Field       | Description                    |
-|-----------|-------------|--------------------------------|
-| 0-1       | Device ID   | Unique sensor identifier       |
-| 2         | Fall Status | 0 = normal, 1 = fall detected  |
-| 3-4       | ____        | _________ (optional)           |
-| 5-10      | Reserved    | Future data extension          |
-
-
-> 🛠️ BLE payloads are broadcast at fixed intervals (e.g., every 1 second)
+| Byte(s)   | Field       | Description                         |
+|-----------|-------------|-------------------------------------|
+| 0-1       | Device ID   | Unique sensor identifier            |
+| 2         | Event Flag  | 0 = normal, 1 = fall-like motion    |
+| 3-6       | ____        | _________                           |
+| 7-10      | Reserved    | Future data extension               |
 
 ---
 
-## 🔄 Base Node Message Handling
+### 📸 Wi-Fi Message Format (Camera Node)
 
-The base node listens for BLE packets, decodes them, and forwards fall events to an MQTT broker using the following format.
+The camera node sends detection results **only after motion is detected**, to minimise bandwidth usage. Images or classification results are sent to the base node via Wi-Fi (HTTP POST or raw socket).
+
+### JSON Payload (example):
+```json
+{
+  "did": 2,
+  "timestamp": "2025-05-14 14:35:12",
+  "fall_detected": true,
+  "confidence": 0.92
+}
+```
 
 ---
 
@@ -54,10 +64,11 @@ The base node listens for BLE packets, decodes them, and forwards fall events to
 - **Payload:**
 ```json
 {
-  "did": 3,
-  "timestamp": "2025-05-14 14:35:07",
-  "event": "fall",
-  "validated": true
+  "source": "fusion",
+  "timestamp": "2025-05-14 14:35:13",
+  "fall_event": true,
+  "from": ["accel", "camera"],
+  "confidence": 0.91
 }
 ```
 ---
@@ -77,19 +88,11 @@ Use tools like draw.io or diagrams.net.
 
 ---
 
-## 🧪 Data Rate Considerations
-
-> BLE advertisements are lightweight (~15–20 bytes)
-
-> MQTT messages are sent only on fall detection events (low frequency)
-
-> Expected traffic: < 10 messages/min per node
-
----
-
 ## 🔐 Security (Optional)
 
-> BLE messages are unauthenticated (local network only)
+> BLE data is local and unencrypted.
 
-> MQTT may use username/password or TLS if connected to public broker
+> Wi-Fi messages may be authenticated using shared token or local network ACLs.
+
+> MQTT may use username/password or TLS if connected to public broker.
 
