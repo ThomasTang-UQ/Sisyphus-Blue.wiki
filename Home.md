@@ -63,12 +63,5 @@ Learn about the intelligent components of the system:
 - View the milestone details and assessment info here:
   - [Milestone Overview ➜](Milestone-Submission)
 
----
 
-## Repository
 
-- [GitHub Code Repository](https://github.com/YourUsername/YourProjectRepo)
-
----
-
-> This wiki is maintained by the Sisyphus-Blue project team as part of CSSE4011 - Advanced Embedded Systems.
