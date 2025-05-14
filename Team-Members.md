@@ -6,7 +6,7 @@ This page outlines the team members involved in the Sisyphus-Blue project, their
 
 ---
 
-## 🧑‍💻 Member 1: [Full Name Here]
+## 🧑‍💻 Member 1: Yuanzhe Tang
 
 **Role:** ‘to be filled’
 
@@ -15,7 +15,7 @@ This page outlines the team members involved in the Sisyphus-Blue project, their
 
 ---
 
-## 🧑‍💻 Member 2: [Full Name Here]
+## 🧑‍💻 Member 2: Dongchen Liu
 
 **Role:** ‘to be filled’
 
@@ -24,7 +24,7 @@ This page outlines the team members involved in the Sisyphus-Blue project, their
 
 ---
 
-## 🧑‍💻 Member 3: [Full Name Here]
+## 🧑‍💻 Member 3: Hatoian Xu
 
 **Role:** ‘to be filled’
 
