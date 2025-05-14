@@ -38,12 +38,10 @@ The goal is to deliver an accurate, low-latency monitoring system suitable for e
 
 This project integrates with the DIKW (Data, Information, Knowledge, Wisdom) abstraction as follows:
 
-> To be done
-
-- **Data**: Raw acceleration values from wearable devices, grayscale video frames from camera
-- **Information**: Tagged location estimates and motion patterns with timestamps
-- **Knowledge**: Detection of anomalous motion consistent with a fall event
-- **Wisdom**: Decision to trigger an alert (or not) based on combined sensor evidence
+- **Data**: Raw acceleration vectors from wearable devices, RGB / Grey image frames from camera
+- **Information**: Timestamped motion events and visual posture cues
+- **Knowledge**: Fused detection of a fall event based on spatiotemporal correlation
+- **Wisdom**: Decision to alert caregivers or log false positive with confidence score
 
 This layered abstraction ensures meaningful insights are generated from low-level sensor data, enabling informed responses.
 
