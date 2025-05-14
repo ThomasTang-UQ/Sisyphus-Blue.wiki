@@ -2,7 +2,7 @@
 
 ## 🔖 Project Long Title: **Zephyr-Based Fall Detection Using Camera and IMU with MQTT and TensorRT**
 
-## 🏷️ Project Short Title: `Sisyphus-Blue`## ### # 
+## 🏷️ Project Short Title: `Sisyphus-Blue`
 
 ---
 
