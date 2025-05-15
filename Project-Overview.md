@@ -16,11 +16,10 @@ The goal is to deliver an accurate, low-latency monitoring system suitable for e
 
 ## 🎯 Deliverables & Key Performance Indicators (KPIs)
 
-> To be done
 
 | Deliverable                            | KPI / Success Metric                                              |
 |----------------------------------------|-------------------------------------------------------------------|
-| ____________________________________   | _____________________________________________________             |
+| Wearable fall sensor signal filtering  | Effectively suppresses noise while preserving key motion features |
 | Vision-based fall confirmation         | True positive rate > 90% with < 5% false positives                |
 | Wireless alert and response system     | End-to-end latency < 500 ms from fall detection to actuator alert |
 | Web/PC Dashboard for monitoring        | Refresh rate ≥ 1Hz with clear timestamped alerts                  |
