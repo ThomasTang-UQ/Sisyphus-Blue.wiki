@@ -1,19 +1,29 @@
-# ⚙️ System Architecture
+This page outlines the hardware and software architecture of **Sisyphus-Blue**, a multimodal fall detection system that combines an accelerometer-based motion detection device, a camera-based vision node, and a centralized base node that performs fusion and decision logic.
 
-This page outlines the hardware and software architecture for the Sisyphus-Blue project.
-** To be updated **
+---
+
+## 🧱 Hardware Architecture
+
+### 🔹 System Overview
+
+The system consists of three primary components:
+
+1. **Accelerometer Node**  
+   - Detects motion anomalies (e.g., sudden acceleration)
+   - Sends event data via BLE advertisement to the base node
+
+2. **Camera Node**  
+   - Captures visual context following a suspected fall
+   - Sends either classification results or image data to the base node over Wi-Fi
+
+3. **Base Node**  
+   - Receives both data streams  
+   - Executes data fusion algorithms to confirm a fall event  
+   - Triggers alerts and publishes data to MQTT broker
 
 ---
 
 ## 🔧 Hardware Block Diagram
-
-The system consists of multiple sensor nodes (e.g., fall detection units) and a base node responsible for coordination and communication. The key hardware components include:
-
-- Accelerometer or vision sensor (e.g., thingy52, or ESP32-CAM)
-- MCU (STM32 or ESP32)
-- Actuator (e.g., buzzer, LED, or speaker)
-- Base node (e.g., Jetson NX)
-- PC/web dashboard (e.g., M5core2)
 
 🖼️ **[Insert a labeled diagram here]**
 
@@ -21,15 +31,20 @@ The system consists of multiple sensor nodes (e.g., fall detection units) and a 
 
 ---
 
-### 📦 Hardware Connections Summary
+### 📋 Hardware Connections Summary
 
-| Component       | Interface         | Description                            |
-|-----------------|-------------------|----------------------------------------|
-| Accelerometer   | I2C               | Captures motion for fall detection     |
-| BLE Radio       | UART/SPI          | Wireless communication between nodes   |
-| Buzzer/LED      | GPIO/PWM          | Acts as an alert actuator              |
-| Base Node       | Ethernet/WiFi     | Collects data and sends to dashboard   |
-| Vision Sensor   | Camera module     | Secondary validation of fall events    |
+| Device         | Component                     | Interface      | Details                                                              |
+|----------------|-------------------------------|----------------|----------------------------------------------------------------------|
+| **Accel Node** | Accelerometer (e.g. MPU6050)  | I2C            | Connects to MCU; INT pin triggers on fall-like motion               |
+|                | BLE module (onboard/SoC)      | UART / native  | Sends BLE advertisement to base node                                |
+|                | MCU (e.g. STM32 / ESP32)      | N/A            | Hosts Zephyr-based firmware for sampling and BLE transmission       |
+| **Camera Node**| Camera (e.g. ESP32-CAM)       | CSI / internal | Captures image frames; runs classifier or sends to base node        |
+|                | Wi-Fi module (onboard)        | 802.11         | Sends JSON fall confirmation to base node                           |
+| **Base Node**  | BLE Radio (e.g. USB Dongle)   | USB / UART     | Receives BLE packets from accel node                                |
+|                | Wi-Fi (onboard / USB)         | 802.11         | Receives camera node's JSON messages                                |
+|                | MCU or SBC (Jetson, Pi)       | All            | Runs fusion algorithm, handles GPIO + MQTT                          |
+|                | Buzzer / LED (actuator)       | GPIO           | Alerts triggered via GPIO output                                    |
+| **Dashboard**  | PC / Web Client               | Wi-Fi / ETH    | Subscribes to MQTT for real-time fall alerts                        |
 
 ---
 
