@@ -10,7 +10,7 @@ The system consists of three primary components:
 
 1. **Accelerometer Node**  
    - Detects motion anomalies (e.g., sudden acceleration)
-   - Sends event data via BLE advertisement to the base node
+   - Sends event data via BLE connection to the base node
 
 2. **Camera Node**  
    - Captures visual context following a suspected fall
@@ -36,7 +36,7 @@ The system consists of three primary components:
 | Device         | Component                     | Interface      | Details                                                              |
 |----------------|-------------------------------|----------------|----------------------------------------------------------------------|
 | **Accel Node** | Accelerometer (e.g. MPU6050)  | I2C            | Connects to MCU; INT pin triggers on fall-like motion               |
-|                | BLE module (onboard/SoC)      | UART / native  | Sends BLE advertisement to base node                                |
+|                | BLE module (onboard/SoC)      | UART / native  | Sends BLE notification via GATT characteristic to base node                                |
 |                | MCU (e.g. STM32 / ESP32)      | N/A            | Hosts Zephyr-based firmware for sampling and BLE transmission       |
 | **Camera Node**| Camera (e.g. ESP32-CAM)       | CSI / internal | Captures image frames; runs classifier or sends to base node        |
 |                | Wi-Fi module (onboard)        | 802.11         | Sends JSON fall confirmation to base node                           |
