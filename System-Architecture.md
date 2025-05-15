@@ -25,7 +25,8 @@ The system consists of three primary components:
 
 ## 🔧 Hardware Block Diagram
 
-🖼️ **[Insert a labeled diagram here]**
+![4011 project](https://github.com/user-attachments/assets/40c03303-17b4-466c-84a0-c643cb18f394)
+
 
 > 📌 _You can create a block diagram using draw.io, Lucidchart, or even PowerPoint/Google Slides. Export as PNG and upload to the wiki or link from your repo._
 
