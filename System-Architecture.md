@@ -51,28 +51,69 @@ The system consists of three primary components:
 
 The software runs on both sensor nodes and the base node. Each node operates under Zephyr RTOS, supporting multithreading, interrupts, and real-time data handling.
 
-🖼️ **[Insert a top-level flowchart here]**
+```mermaid
+graph TD
+  subgraph Accelerometer Node
+    A1[Startup & Init I2C + BLE]
+    A2[Wait for Motion Interrupt]
+    A3[Read Accel Data]
+    A4[Notify Base via BLE GATT]
+    A1 --> A2 --> A3 --> A4
+  end
 
----
+  subgraph Camera Node
+    C1[Startup & Wi-Fi Connect]
+    C2[Idle or Triggered by Base]
+    C3[Capture Frame]
+    C4[Run Fall Classifier]
+    C5[Send Result to Base (JSON)]
+    C1 --> C2 --> C3 --> C4 --> C5
+  end
 
-### 🧩 Sensor Node Software Flow
+  subgraph Base Node
+    B1[BLE GATT Connect to Accel Node]
+    B2[Receive Motion Notification]
+    B3[Wait for Vision Data]
+    B4[Fusion Logic: Confirm Fall]
+    B5[Trigger Actuator]
+    B6[Publish to MQTT Broker]
+    B1 --> B2 --> B3 --> B4 --> B5 --> B6
+  end
 
-1. **Sensor Initialization**
-2. **Periodic Sampling or Interrupt Trigger**
-3. **Preprocessing or Filtering**
-4. **Fall Detection Algorithm**
-5. **BLE Broadcasting or Alert Trigger**
-6. **Local Logging (optional)**
+  A4 --> B2
+  C5 --> B3
+graph TD
+  subgraph Accelerometer Node
+    A1[Startup & Init I2C + BLE]
+    A2[Wait for Motion Interrupt]
+    A3[Read Accel Data]
+    A4[Notify Base via BLE GATT]
+    A1 --> A2 --> A3 --> A4
+  end
 
----
+  subgraph Camera Node
+    C1[Startup & Wi-Fi Connect]
+    C2[Idle or Triggered by Base]
+    C3[Capture Frame]
+    C4[Run Fall Classifier]
+    C5[Send Result to Base (JSON)]
+    C1 --> C2 --> C3 --> C4 --> C5
+  end
 
-### 🖥️ Base Node Software Flow
+  subgraph Base Node
+    B1[BLE GATT Connect to Accel Node]
+    B2[Receive Motion Notification]
+    B3[Wait for Vision Data]
+    B4[Fusion Logic: Confirm Fall]
+    B5[Trigger Actuator]
+    B6[Publish to MQTT Broker]
+    B1 --> B2 --> B3 --> B4 --> B5 --> B6
+  end
 
-1. **BLE/MQTT Listener Thread**
-2. **Message Parsing and Logging**
-3. **Dashboard Data Forwarding**
-4. **Triggering Actuator if Required**
-5. **Store to Filesystem / Cloud (optional)**
+  A4 --> B2
+  C5 --> B3
+```
+
 
 ---
 
