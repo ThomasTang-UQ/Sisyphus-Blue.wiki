@@ -53,65 +53,37 @@ The software runs on both sensor nodes and the base node. Each node operates und
 
 ```mermaid
 graph TD
-  subgraph Accelerometer Node
-    A1[Startup & Init I2C + BLE]
-    A2[Wait for Motion Interrupt]
-    A3[Read Accel Data]
-    A4[Notify Base via BLE GATT]
-    A1 --> A2 --> A3 --> A4
-  end
+  %% Accelerometer Node
+  A1["Accel Node: Init I2C & BLE"]
+  A2["Accel Node: Wait for Motion"]
+  A3["Accel Node: Read Accel Data"]
+  A4["Accel Node: BLE Notify Base"]
 
-  subgraph Camera Node
-    C1[Startup & Wi-Fi Connect]
-    C2[Idle or Triggered by Base]
-    C3[Capture Frame]
-    C4[Run Fall Classifier]
-    C5[Send Result to Base (JSON)]
-    C1 --> C2 --> C3 --> C4 --> C5
-  end
+  A1 --> A2 --> A3 --> A4
 
-  subgraph Base Node
-    B1[BLE GATT Connect to Accel Node]
-    B2[Receive Motion Notification]
-    B3[Wait for Vision Data]
-    B4[Fusion Logic: Confirm Fall]
-    B5[Trigger Actuator]
-    B6[Publish to MQTT Broker]
-    B1 --> B2 --> B3 --> B4 --> B5 --> B6
-  end
+  %% Camera Node
+  C1["Camera Node: Wi-Fi Connect"]
+  C2["Camera Node: Idle / Triggered"]
+  C3["Camera Node: Capture Image"]
+  C4["Camera Node: Run Classifier"]
+  C5["Camera Node: Send JSON to Base"]
 
+  C1 --> C2 --> C3 --> C4 --> C5
+
+  %% Base Node
+  B1["Base Node: Connect to BLE Peripheral"]
+  B2["Base Node: Receive Motion Notify"]
+  B3["Base Node: Await Camera Data"]
+  B4["Base Node: Run Fusion Logic"]
+  B5["Base Node: Trigger Actuator"]
+  B6["Base Node: Publish MQTT Message"]
+
+  B1 --> B2 --> B3 --> B4 --> B5 --> B6
+
+  %% Inter-node data flows
   A4 --> B2
   C5 --> B3
-graph TD
-  subgraph Accelerometer Node
-    A1[Startup & Init I2C + BLE]
-    A2[Wait for Motion Interrupt]
-    A3[Read Accel Data]
-    A4[Notify Base via BLE GATT]
-    A1 --> A2 --> A3 --> A4
-  end
 
-  subgraph Camera Node
-    C1[Startup & Wi-Fi Connect]
-    C2[Idle or Triggered by Base]
-    C3[Capture Frame]
-    C4[Run Fall Classifier]
-    C5[Send Result to Base (JSON)]
-    C1 --> C2 --> C3 --> C4 --> C5
-  end
-
-  subgraph Base Node
-    B1[BLE GATT Connect to Accel Node]
-    B2[Receive Motion Notification]
-    B3[Wait for Vision Data]
-    B4[Fusion Logic: Confirm Fall]
-    B5[Trigger Actuator]
-    B6[Publish to MQTT Broker]
-    B1 --> B2 --> B3 --> B4 --> B5 --> B6
-  end
-
-  A4 --> B2
-  C5 --> B3
 ```
 
 
