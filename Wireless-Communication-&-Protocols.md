@@ -76,17 +76,15 @@ The camera node sends detection results **only after motion is detected**, to mi
 ---
 
 ## 📈 Message Protocol Diagram
-> 🖼️ [Insert a labeled message flow diagram here]
+```mermaid
+graph TD
+  A["Accelerometer Node (BLE Peripheral)"] -->|GATT Notification<br>Fall Event Data| B["Base Node"]
+  C["Camera Node (Wi-Fi)"] -->|JSON Message<br>Vision Result| B
+  B -->|MQTT Publish<br>sisyphus/fall_alerts/<did>| D["Dashboard / Logger"]
+  D -->|MQTT Subscribe| B
+```
 
-Diagram should show:
 
-> Sensor node → BLE broadcast
-
-> Base node → MQTT publish
-
-> Dashboard → MQTT subscribe
-
-Use tools like draw.io or diagrams.net.
 
 ---
 
