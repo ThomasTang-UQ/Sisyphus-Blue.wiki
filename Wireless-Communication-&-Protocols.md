@@ -8,7 +8,7 @@ This page outlines the wireless architecture, communication protocols, and messa
 
 Sisyphus-Blue uses a **multi-node wireless network** in a star topology:
 
-- **Accelerometer Node** detects motion events and transmits structured BLE advertisement packets.
+- **Accelerometer Node** acts as a BLE peripheral, exposing a custom GATT service. The base node connects as a central client and subscribes to motion event notifications.
 - **Camera Node** captures and transmits visual confirmation data using Wi-Fi or BLE to the base node.
 - The **Base Node** fuses the two data streams, determines if a fall occurred, and publishes alerts to an MQTT broker.
 
@@ -21,23 +21,25 @@ This setup allows **low-power motion sensing** and **event-driven vision process
 
 | Layer        | Protocol   | Source → Target          | Purpose                                  |
 |--------------|------------|--------------------------|------------------------------------------|
-| Physical     | BLE        | Accel Node → Base Node   | Motion event data via BLE advertisements |
+| Physical     | BLE        | Accel Node → Base Node   | Motion event data via BLE GATT notification model |
 | Transport    | Wi-Fi/BLE  | Camera Node → Base Node  | Visual fall confirmation or status       |
 | Application  | MQTT       | Base Node → Dashboard    | Publish alerts and system logs           |
 | Format       | JSON       | All                      | Encoded messages                         |
 
 ---
 
-## 📤 BLE Advertisement Packet Format (Accelerometer Node)
+## 📤 BLE Notification Packet Format (Accelerometer Node)
 
-### BLE Payload Format:
+### BLE Characteristic Format:
 
-| Byte(s)   | Field       | Description                         |
-|-----------|-------------|-------------------------------------|
-| 0-1       | Device ID   | Unique sensor identifier            |
-| 2         | Event Flag  | 0 = normal, 1 = fall-like motion    |
-| 3-6       | ____        | _________                           |
-| 7-10      | Reserved    | Future data extension               |
+```json
+{
+  "did": 1,
+  "fall_flag": true,
+  "peak_accel": 2.87,
+  "timestamp": 1715691017
+}
+```
 
 ---
 
